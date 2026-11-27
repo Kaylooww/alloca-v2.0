@@ -1,1 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 48" fill="none"><rect width="48" height="48" rx="14" fill="#087f72"/><path d="M11 34 22 13h6l9 21h-8l-5-13-6 13z" fill="#dcf8bd"/><path d="M19 29h15v5H17z" fill="#fff"/><text x="60" y="34" fill="#123b35" font-family="Arial,sans-serif" font-weight="700" font-size="34">Alloca</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 372 100" fill="none" role="img" aria-label="Alloca — Give every money a purpose.">
+  <defs>
+    <linearGradient id="alloca-a" x1="0" y1="12" x2="0" y2="92" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0b8565"/>
+      <stop offset="1" stop-color="#0b5e46"/>
+    </linearGradient>
+    <path id="alloca-swoosh" d="M8 54C3 62 10 68.5 24 67.5C48 66 72 56 87 38C89.5 35 89 31 86.5 30.5C76 44 52 56 26 59C16 60 11 58.5 10.5 53Z"/>
+    <mask id="alloca-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <use href="#alloca-swoosh" fill="#000" stroke="#000" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M47 62L26.1 68.8A22 22 0 0 0 67.9 68.8Z" fill="#000" stroke="#000" stroke-width="6" stroke-linejoin="round"/>
+    </mask>
+  </defs>
+  <path d="M13 88L45 16L77 88" stroke="url(#alloca-a)" stroke-width="15.5" stroke-linecap="round" stroke-linejoin="round" mask="url(#alloca-cut)"/>
+  <path d="M45.8 63L26.1 68.8A22 22 0 0 0 37 81.6Z" fill="#ffc145"/>
+  <path d="M47 63.6L38.1 82.1A22 22 0 0 0 55.9 82.1Z" fill="#52a8e3"/>
+  <path d="M48.2 63L57 81.6A22 22 0 0 0 67.9 68.8Z" fill="#ff7a52"/>
+  <use href="#alloca-swoosh" fill="#34bf84"/>
+  <circle cx="79" cy="20" r="11.5" fill="#2fa866" stroke="#52cf8c" stroke-width="2"/>
+  <path d="M82.6 15.8C81.8 14.6 80.5 14.1 79 14.1C76.8 14.1 75.3 15.2 75.3 16.9C75.3 20.7 83 19.1 83 23.2C83 25.1 81.3 26.2 79 26.2C77.1 26.2 75.6 25.5 74.9 24.2M79 11.6V28.4" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+  <g stroke="#6cc24a" stroke-width="2.6" stroke-linecap="round">
+    <path d="M86.5 5.5L88 2.5"/><path d="M91.5 9.5L94.5 6.8"/><path d="M93.5 15.8L97.2 15"/>
+  </g>
+  <g stroke="#0b5e46" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 -8)">
+    <path d="M118 78L140 26L162 78M128.5 62H151.5"/>
+    <path d="M178 26V78M198 26V78"/>
+    <circle cx="234" cy="59" r="19"/>
+    <path d="M302.4 45.6A19 19 0 1 0 302.4 72.4"/>
+    <circle cx="335" cy="59" r="19"/>
+    <path d="M354 40V78"/>
+  </g>
+  <text x="112" y="92" fill="#5b6b66" font-family="'Plus Jakarta Sans','Segoe UI',sans-serif" font-size="15.5" font-weight="600" textLength="250" lengthAdjust="spacingAndGlyphs">Give every money a purpose.</text>
+</svg>

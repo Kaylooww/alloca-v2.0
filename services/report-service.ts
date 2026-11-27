@@ -1,4 +1,10 @@
 import { totals, dateLabel } from '@/lib/calculations/budget';
-import type { BudgetData } from '@/types';
+import type { BudgetData, Transaction } from '@/types';
 export function weeklyReports(data: BudgetData) { return data.cycles.map(c => ({ ...totals(data.transactions.filter(t => t.cycle_id === c.id), c.carry), label: dateLabel(c.start), start: c.start, end: c.end })); }
 export function categoryReport(data: BudgetData, tx = data.transactions) { return data.categories.map(c => ({ name: c.name, color: c.color, value: tx.filter(t => t.kind === 'expense' && t.category === c.name).reduce((s, t) => s + t.amount, 0) })).filter(c => c.value > 0); }
+export type Range = '1w' | '1m' | '1y';
+const DAY = 86400000, manila = (d: Date | string, len: number) => new Date(d).toLocaleDateString('en-CA', { timeZone: 'Asia/Manila' }).slice(0, len);
+// Rolling window ending today (Manila time): 7 or 30 daily buckets, or 12 monthly buckets.
+export function rangeBuckets(range: Range, now = new Date()) { if (range === '1y') { const [y, m] = manila(now, 7).split('-').map(Number); return Array.from({ length: 12 }, (_, i) => { const d = new Date(Date.UTC(y, m - 12 + i, 15)); return { key: d.toISOString().slice(0, 7), name: d.toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' }) }; }); } const n = range === '1w' ? 7 : 30; return Array.from({ length: n }, (_, i) => { const d = new Date(now.getTime() - (n - 1 - i) * DAY); return { key: manila(d, 10), name: d.toLocaleDateString('en-US', range === '1w' ? { weekday: 'short', timeZone: 'Asia/Manila' } : { month: 'short', day: 'numeric', timeZone: 'Asia/Manila' }) }; }); }
+export function rangeSeries(tx: Transaction[], range: Range, now = new Date()) { const buckets = rangeBuckets(range, now), len = range === '1y' ? 7 : 10, sums = new Map(buckets.map(b => [b.key, { spent: 0, received: 0 }])); for (const t of tx) { const s = sums.get(manila(t.date, len)); if (s && t.kind === 'expense') s.spent += t.amount; else if (s && (t.kind === 'income' || t.kind === 'allowance')) s.received += t.amount; } return buckets.map(b => ({ name: b.name, ...sums.get(b.key)! })); }
+export function inRange(tx: Transaction[], range: Range, now = new Date()) { const first = rangeBuckets(range, now)[0].key, len = range === '1y' ? 7 : 10; return tx.filter(t => manila(t.date, len) >= first && t.date <= now.toISOString()); }

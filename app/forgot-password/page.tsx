@@ -1,1 +1,8 @@
-import {BrandHeader} from '@/components/branding/brand-header';import {ResetPasswordForm} from '@/components/auth/reset-password-form';export default function Page(){return <main className="account-page"><section className="card account-card"><BrandHeader/><h1>A fresh start.</h1><p className="muted">Verify your email to set a new password.</p><ResetPasswordForm/><a href="/login" className="text-link back-link">← Back to login</a></section></main>;}
+import { AuthShell } from '@/components/branding/auth-page';
+import { ResetPasswordForm } from '@/components/auth/reset-password-form';
+export default function Page() {
+  return <AuthShell eyebrow="Reset password" title="A fresh start." lead="We’ll email you a code, then you can set a new password.">
+    <ResetPasswordForm />
+    <p className="au-switch">Remembered it? <a href="/login" className="text-link">Back to login</a></p>
+  </AuthShell>;
+}

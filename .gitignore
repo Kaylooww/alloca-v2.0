@@ -10,3 +10,8 @@ coverage/
 .DS_Store
 npm-debug.log*
 *.txt
+.claude
+.codex
+.agents
+.impeccable
+RESOURCES.MD
